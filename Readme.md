@@ -7,6 +7,7 @@
     <img src="https://img.shields.io/badge/Lambda-FF9900?style=for-the-badge&logo=aws-lambda&logoColor=white" alt="Lambda">
     <img src="https://img.shields.io/badge/Serverless-FD5750?style=for-the-badge&logo=serverless&logoColor=white" alt="Serverless">
     <img src="https://img.shields.io/badge/API%20Gateway-FF4F8B?style=for-the-badge&logo=amazon-api-gateway&logoColor=white" alt="API Gateway">
+    <img src="https://img.shields.io/badge/EventBridge-FF9900?style=for-the-badge&logo=amazon-eventbridge&logoColor=white" alt="EventBridge">
 </div>
 
 --- 
@@ -144,3 +145,14 @@ ResourceAnalyzerAPI`
     - `Deploy API` create new stage `dev` or if already exists choose `dev`
     - hit deploy
 
+### **Step 4: Create EventBridge to Schedule Lambda**
+- Create Rule
+- name `EC2AnalyzerLambdaSchedular`
+- use `Schedule` hit `continue to create rule`
+- cron `cron(30 18 * * ? *)` so this will run every day at 12AM
+- Choose `AWS Service` select target `Lambda` and select `EC2AnalyzerLambda` fuction
+- and create rule
+- Similarly create a `EBSAnalyzerLambdaSchedular`
+- keep all things same just change target Lambda fucntion to `EBSAnalyzerLambda`
+
+> **Note:** Now we have done setting up all necessary AWS Services. Next move towards setting Dashboard go to `Frontend` folder to view setup
