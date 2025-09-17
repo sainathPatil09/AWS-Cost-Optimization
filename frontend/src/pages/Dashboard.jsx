@@ -5,7 +5,7 @@ const Dashboard = () => {
   const handleFetchData = () => {
     // Fetch data logic here
     const res = fetch(
-      "https://t1f1jw0kib.execute-api.ap-south-1.amazonaws.com/dev/recommendations"
+      "https://rj9p9roj.execute-api.ap-south-1.amazonaws.com/dev/recommendations"
     )
       .then((response) => response.json())
       .then((data) => {
@@ -21,7 +21,7 @@ const Dashboard = () => {
 
     // Optionally, send a POST request to update status on backend
     fetch(
-      "https://t1f1jw0kib.execute-api.ap-south-1.amazonaws.com/dev/update-status",
+      "https://rj9p9roj.execute-api.ap-south-1.amazonaws.com/dev/update-status",
       {
         method: "POST",
         // headers: {
@@ -39,7 +39,7 @@ const Dashboard = () => {
   const handleAction = async (index) => {
     // Implement action logic here
      const res = await fetch(
-    "https://t1f1jw0kib.execute-api.ap-south-1.amazonaws.com/dev/action",
+    "https://rj9p9roj.execute-api.ap-south-1.amazonaws.com/dev/action",
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -53,7 +53,8 @@ const Dashboard = () => {
   );
 
   const result = await res.json();
-    // alert(`Action taken on ${data[index].ResourceId}`);
+  console.log(result);
+    alert(`Action taken on ${data[index].ResourceId}`);
   }
 
   //   const [data, setData] = useState([
